@@ -1,4 +1,5 @@
 import express from 'express';
+import dns from 'node:dns';
 import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
@@ -10,6 +11,8 @@ import { createServer as createViteServer } from 'vite';
 import { config, serverStatus } from './config.js';
 import { inquiryRouter, registerInquiryRoutes } from './routes/inquiries.js';
 import { domainRouter } from './routes/domains.js';
+
+dns.setServers(['8.8.8.8', '8.8.4.4']);
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '../..');
