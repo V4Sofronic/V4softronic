@@ -1,9 +1,25 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { BrowserMockup, ButtonLink, SectionHeading, StatusChip } from '../components/SiteShell';
+import { useSound } from '../components/SoundContext';
 import ProjectImage from '../components/ProjectImage';
 import { projects } from '../data/projects';
 import { getStudioStatus } from '../lib/site';
+
+const trustMessages = [
+  'Selected for local growth',
+  'Built for conversion',
+  'Designed for trust',
+  'Launched with QA',
+  'UI/UX design',
+  'Custom web development',
+  'E-commerce',
+  'Brand systems',
+  'Conversion strategy',
+  'Launch & support',
+  'Shopify stores',
+  'WordPress websites'
+];
 
 const services = [
   ['UI/UX design', 'Research-led interfaces.'],
@@ -18,7 +34,9 @@ const steps = [
 
 export default function Home() {
   const [domain, setDomain] = useState('');
+  const [trustPaused, setTrustPaused] = useState(false);
   const navigate = useNavigate();
+  const { reduceMotion } = useSound();
   const status = getStudioStatus();
   const featuredProjects = projects.filter((project) => project.featuredHome)
     .sort((left, right) => (right.date || '').localeCompare(left.date || ''))
@@ -28,7 +46,18 @@ export default function Home() {
       <div className="hero-copy"><p className="eyebrow">Web design & engineering agency</p><h1>Websites that earn trust <em>before the first call.</em></h1><p className="lede">Fast, conversion-first websites and web apps for growing brands, built by one accountable team.</p><div className="intro-actions"><ButtonLink to="/contact">Start a project <span>↗</span></ButtonLink><ButtonLink to="/work" variant="ghost">See our work <span>↗</span></ButtonLink></div><form className="domain-quick-check" onSubmit={(event) => { event.preventDefault(); navigate(`/domains${domain ? `?name=${encodeURIComponent(domain)}` : ''}`); }}><span className="domain-prefix">www.</span><input value={domain} onChange={(event) => setDomain(event.target.value)} placeholder="Type your business name to check a domain…" aria-label="Business name for domain check" /><button type="submit">Check domain <span>↗</span></button></form></div>
       <div className="hero-visual"><div className="hero-note note-top">Selected for local growth <span>◆</span></div><div className="hero-plate"><div className="plate-glow"></div><div className="hero-browser"><div className="mini-bar"><i></i><i></i><i></i></div><div className="mini-logo"><img src="/assets/logo.webp" alt="V4 Softronic logo" /></div><div className="mini-lines"><i></i><i></i><i></i></div></div><span className="floating-tag tag-performance">LCP <strong>Sample</strong></span><span className="floating-tag tag-status"><StatusChip open={status.open} detail="PKT studio status" /></span></div><div className="hero-note note-bottom"><span>◷</span><strong>{status.label}</strong><small>{status.detail}</small></div></div>
     </section>
-    <div className="trust-strip"><div className="shell trust-items"><span>Selected for local growth</span><i></i><span>Built for conversion</span><i></i><span>Designed for trust</span><i></i><span>Launched with QA</span></div></div>
+    <div className="trust-strip">
+      <div className="shell trust-strip-inner">
+        <div className={`trust-items${reduceMotion ? ' is-static' : ''}`} role="region" aria-label="Services and delivery principles">
+          <div className={`trust-track${trustPaused ? ' is-paused' : ''}`} aria-live="off">
+            {[false, true].map((isClone) => <div className="trust-group" role={isClone ? undefined : 'list'} aria-hidden={isClone ? 'true' : undefined} key={String(isClone)}>
+              {trustMessages.map((message) => <span className="trust-item" role={isClone ? undefined : 'listitem'} key={message}>{message}<i aria-hidden="true"></i></span>)}
+            </div>)}
+          </div>
+        </div>
+        {!reduceMotion && <button className="trust-toggle" type="button" aria-pressed={trustPaused} aria-label={trustPaused ? 'Resume services ticker' : 'Pause services ticker'} onClick={() => setTrustPaused((paused) => !paused)}>{trustPaused ? 'Resume' : 'Pause'}</button>}
+      </div>
+    </div>
     <section className="shell section-pad home-services-section"><div className="home-services-heading"><h2>What we build</h2><p>Six disciplines. Hover a card to hear a soft tap and see an example.</p></div><div className="services-bento"><article className="service-feature tilt-card"><div><h3>Custom web development</h3><p>Accessible Next.js builds with clean, documented code you own.</p></div><BrowserMockup label="" accent="bronze" /></article><div className="service-grid">{services.map(([title, copy]) => <Link to="/services" className="service-card tilt-card" key={title}><h3>{title}</h3><p>{copy}</p></Link>)}</div></div></section>
     {featuredProjects.length > 0 && <section className="shell section-pad">
       <SectionHeading eyebrow="Selected work" title="Proof should feel as good as the pitch." copy="Explore published projects, the decisions behind them and the outcomes clients have approved." />

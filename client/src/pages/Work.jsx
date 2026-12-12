@@ -74,8 +74,8 @@ export default function Work() {
     setSearchParams(next);
   };
 
-  return <>
-    <PageIntro eyebrow="Selected work" title={<>Work built to make a <em>real difference.</em></>} copy="Browse published projects by discipline, and explore the details behind each engagement." />
+  return <div className="work-page">
+    <PageIntro eyebrow="Selected work" title="Work we are proud to put our name on." copy="Browse published projects by discipline, and explore the thinking behind each one." />
     <section className="shell work-controls" aria-label="Project filters and sorting">
       <div className="pill-row" aria-label="Filter projects by category">
         {projectCategories.map((item) => <button key={item} type="button" className={`pill ${category === item ? 'active' : ''}`} aria-pressed={category === item} onClick={() => updateQuery('category', item === 'All' ? '' : categorySlug(item), '')}>{item}</button>)}
@@ -89,12 +89,12 @@ export default function Work() {
     <section className="shell work-grid-section" aria-label="Project results">
       <p className="sr-only" aria-live="polite" aria-atomic="true">{filtered.length} {filtered.length === 1 ? 'project' : 'projects'} found</p>
       {cards.length
-        ? <div className="work-grid">{cards.map((project) => <WorkCard key={project.slug} project={project} featured={project === featuredProject} />)}</div>
+        ? <div className={`work-grid${featuredProject && cards.length === 4 ? ' work-grid-four' : ''}`}>{cards.map((project) => <WorkCard key={project.slug} project={project} featured={project === featuredProject} />)}</div>
         : <div className="project-empty-state" role="status"><h2>No projects in this category yet.</h2><p>Choose another category to browse published work.</p></div>}
     </section>
     {projects.length > 0 && <section className="shell section-pad ring-section">
-      <SectionHeading eyebrow="Project showcase" title="Explore the work from another angle." copy="Use the arrows, swipe, or keyboard to move through published projects." />
+      <SectionHeading title="3D project showcase" copy="Drag or use arrows to spin through projects." />
       <ProjectShowcase projects={projects} />
     </section>}
-  </>;
+  </div>;
 }

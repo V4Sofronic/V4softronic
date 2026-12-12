@@ -2,13 +2,13 @@ import { expect, test } from '@playwright/test';
 
 test('category filters persist in the URL and show an accessible empty state', async ({ page }) => {
   await page.goto('/work');
-  await page.getByRole('button', { name: 'E-commerce' }).click();
+  await page.locator('.work-controls').getByRole('button', { name: 'E-commerce', exact: true }).click();
   await expect(page).toHaveURL(/category=e-commerce/);
   await expect(page.locator('.work-card')).toHaveCount(1);
-  await expect(page.getByRole('button', { name: 'E-commerce' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.work-controls').getByRole('button', { name: 'E-commerce', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await page.reload();
-  await expect(page.getByRole('button', { name: 'E-commerce' })).toHaveAttribute('aria-pressed', 'true');
-  await page.getByRole('button', { name: 'UI/UX' }).click();
+  await expect(page.locator('.work-controls').getByRole('button', { name: 'E-commerce', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('.work-controls').getByRole('button', { name: 'UI/UX', exact: true }).click();
   await expect(page.getByText('No projects in this category yet.')).toBeVisible();
   await expect(page.getByText('0 projects found')).toBeAttached();
 });
@@ -24,9 +24,34 @@ test('sort changes card ordering and Featured remains a data-driven bento card',
   await expect(cards.first().locator('.result-tag')).toHaveText('+20% test enquiries');
 });
 
+test('work page adds the project preview while keeping all published cards', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/work');
+  await expect(page.getByRole('heading', { name: 'Work we are proud to put our name on.' })).toBeVisible();
+  const controlsTop = (await page.locator('.work-controls').boundingBox()).y;
+  const gridTop = (await page.locator('.work-grid-section').boundingBox()).y;
+  const showcaseTop = (await page.getByRole('region', { name: 'Project showcase' }).boundingBox()).y;
+  expect(controlsTop).toBeLessThan(gridTop);
+  expect(gridTop).toBeLessThan(showcaseTop);
+  await expect(page.getByRole('region', { name: 'Project showcase' })).toBeVisible();
+  await expect(page.locator('.project-showcase .showcase-card')).toHaveCount(3);
+  await expect(page.getByRole('heading', { name: 'Inside a case study' })).toBeVisible();
+  await expect(page.locator('.work-grid .work-card')).toHaveCount(4);
+  await expect(page.locator('.work-grid-four .work-card').last()).toHaveCSS('grid-column-start', 'span 2');
+
+  const activeTitle = page.locator('.case-preview-project-title');
+  const original = await activeTitle.textContent();
+  await page.getByRole('button', { name: /Show next project/ }).click();
+  await expect(activeTitle).not.toHaveText(original);
+
+  const solution = page.getByRole('button', { name: 'Solution', exact: true });
+  await solution.click();
+  await expect(solution).toHaveAttribute('aria-pressed', 'true');
+});
+
 test('desktop hover loads preview only on intent', async ({ page }) => {
   await page.goto('/work');
-  const card = page.getByRole('link', { name: /Test Featured Web App/ });
+  const card = page.locator('.work-grid .work-card').first();
   await expect(card.locator('.project-preview-layer')).toHaveCount(0);
   await card.hover();
   await expect(card.locator('.project-preview-layer img')).toBeVisible();
@@ -84,9 +109,11 @@ test('work and case-study layouts do not overflow at 360, 768 or 1440 pixels', a
   for (const width of [360, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/work');
+    await expect(page.locator('.work-grid')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.screenshot({ path: testInfo.outputPath(`work-${width}.png`), fullPage: true });
     await page.goto('/work/featured-web-app');
+    await expect(page.getByRole('heading', { name: 'Test Featured Web App — in context.' })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.screenshot({ path: testInfo.outputPath(`case-${width}.png`), fullPage: true });
   }
