@@ -1,0 +1,29 @@
+{
+  "slug": "impact-local-business",
+  "title": "Test Impact Local Business",
+  "shortDescription": "Fixture project used only by automated tests.",
+  "client": "Confidential",
+  "categories": ["Local business"],
+  "date": "2023-02",
+  "impactScore": 90,
+  "featured": false,
+  "featuredHome": false,
+  "cover": {
+    "path": "/projects/allure-beauty-studio/cover.webp",
+    "alt": "Test local-business project cover image.",
+    "width": 1679,
+    "height": 768
+  },
+  "gallery": [],
+  "stack": [],
+  "caseStudy": {
+    "problem": "Test-only project problem.",
+    "solution": "Test-only project solution.",
+    "result": "Test-only project result.",
+    "services": ["Test service"]
+  },
+  "results": [
+    { "value": "90", "label": "test score", "verified": true, "source": "Automated test fixture; not real-world data." }
+  ],
+  "status": "published"
+}

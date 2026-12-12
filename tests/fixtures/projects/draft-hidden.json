@@ -1,0 +1,25 @@
+{
+  "slug": "draft-hidden",
+  "title": "Test Draft Hidden",
+  "shortDescription": "Fixture draft that must not enter production output.",
+  "client": "Confidential",
+  "categories": ["Brand"],
+  "featured": false,
+  "featuredHome": false,
+  "cover": {
+    "path": "/projects/allure-beauty-studio/cover.webp",
+    "alt": "Test draft cover image.",
+    "width": 1679,
+    "height": 768
+  },
+  "gallery": [],
+  "stack": [],
+  "caseStudy": {
+    "problem": "Test-only draft.",
+    "solution": "Test-only draft.",
+    "result": "Test-only draft.",
+    "services": ["Test service"]
+  },
+  "results": [],
+  "status": "draft"
+}

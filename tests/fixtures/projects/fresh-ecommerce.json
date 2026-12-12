@@ -1,0 +1,29 @@
+{
+  "slug": "fresh-ecommerce",
+  "title": "Test Fresh E-commerce",
+  "shortDescription": "Fixture project used only by automated tests.",
+  "client": "Confidential",
+  "categories": ["E-commerce"],
+  "date": "2025-02",
+  "impactScore": 20,
+  "featured": false,
+  "featuredHome": true,
+  "cover": {
+    "path": "/projects/allure-beauty-studio/cover.webp",
+    "alt": "Test e-commerce project cover image.",
+    "width": 1679,
+    "height": 768
+  },
+  "gallery": [],
+  "stack": [],
+  "caseStudy": {
+    "problem": "Test-only project problem.",
+    "solution": "Test-only project solution.",
+    "result": "Test-only project result.",
+    "services": ["Test service"]
+  },
+  "results": [
+    { "value": "20", "label": "test score", "verified": true, "source": "Automated test fixture; not real-world data." }
+  ],
+  "status": "published"
+}

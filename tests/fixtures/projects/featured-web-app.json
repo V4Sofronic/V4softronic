@@ -1,0 +1,54 @@
+{
+  "slug": "featured-web-app",
+  "title": "Test Featured Web App",
+  "shortDescription": "Fixture project used only by automated tests.",
+  "client": "Confidential",
+  "categories": ["Web apps"],
+  "date": "2024-11",
+  "impactScore": 30,
+  "impactLabel": "+20% test enquiries",
+  "featured": true,
+  "featuredHome": true,
+  "cover": {
+    "path": "/projects/allure-beauty-studio/cover.webp",
+    "alt": "Test project cover image.",
+    "width": 1679,
+    "height": 768
+  },
+  "gallery": [],
+  "previewImage": {
+    "path": "/projects/allure-beauty-studio/cover.webp",
+    "alt": "Test project preview image.",
+    "width": 1679,
+    "height": 768
+  },
+  "stack": ["Test stack"],
+  "caseStudy": {
+    "problem": "Test-only project problem.",
+    "solution": "Test-only project solution.",
+    "result": "Test-only project result.",
+    "services": ["Test service"]
+  },
+  "results": [
+    { "value": "+20%", "label": "test enquiries", "verified": true, "source": "Automated test fixture; not real-world data." }
+  ],
+  "beforeImage": {
+    "path": "/projects/allure-beauty-studio/cover.webp",
+    "alt": "Before comparison test image.",
+    "width": 1679,
+    "height": 768
+  },
+  "afterImage": {
+    "path": "/projects/allure-beauty-studio/cover.webp",
+    "alt": "After comparison test image.",
+    "width": 1679,
+    "height": 768
+  },
+  "testimonial": {
+    "quote": "Test-only quote.",
+    "name": "Test User",
+    "role": "Fixture",
+    "permissionGranted": true
+  },
+  "status": "published"
+}

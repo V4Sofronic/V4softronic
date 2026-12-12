@@ -7,9 +7,11 @@
   "scripts": {
     "dev": "node server/src/index.js",
     "build": "vite build --config client/vite.config.js && node scripts/prerender.mjs",
+    "preview": "vite preview --config client/vite.config.js",
+    "test:e2e": "node scripts/build-playwright-fixtures.mjs && playwright test",
     "start": "node server/src/start.js",
     "test": "node --test",
-    "check": "node --check server/src/index.js && node --check server/src/database.js && node --check server/src/start.js && node --check \"api/[...path].js\" && node --check scripts/prerender.mjs"
+    "check": "node --check server/src/index.js && node --check server/src/database.js && node --check server/src/start.js && node --check \"api/[...path].js\" && node --check scripts/prerender.mjs && node --check scripts/project-content-plugin.js && node --check scripts/build-playwright-fixtures.mjs && node --check content/projects/load-projects.js && node --check content/projects/project-schema.js && node --check playwright.config.js && node --check tests/e2e/projects.spec.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
@@ -20,10 +22,14 @@
     "mongoose": "^9.13.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "react-markdown": "^10.1.0",
     "react-router-dom": "^7.1.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@vitejs/plugin-react": "^4.3.4",
-    "vite": "^6.0.11"
+    "sharp": "^0.35.6",
+    "vite": "^6.0.11",
+    "zod": "^4.6.7"
   }
 }

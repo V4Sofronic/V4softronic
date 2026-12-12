@@ -1,0 +1,32 @@
+{
+  "slug": "auren-watch",
+  "title": "Concept: AUREN ONE",
+  "shortDescription": "A fictional luxury watch storefront concept focused on product storytelling and detail.",
+  "client": "Confidential",
+  "categories": ["E-commerce", "Brand", "UI/UX"],
+  "featured": false,
+  "featuredHome": true,
+  "cover": {
+    "path": "/projects/auren-watch/cover.webp",
+    "alt": "Homepage screenshot of the fictional AUREN ONE watch concept.",
+    "width": 1723,
+    "height": 768
+  },
+  "gallery": [],
+  "previewImage": {
+    "path": "/projects/auren-watch/cover.webp",
+    "alt": "Preview screenshot of the fictional AUREN ONE watch concept.",
+    "width": 1723,
+    "height": 768
+  },
+  "stack": [],
+  "liveUrl": "https://auren-liart-nine.vercel.app/",
+  "caseStudy": {
+    "problem": "Concept brief: present a fictional watch collection with a premium visual identity and a clear path from product discovery to detail.",
+    "solution": "The experience uses a cinematic introduction, selectable product variations, collection browsing and material details to tell the product story.",
+    "result": "AUREN identifies itself as a fictional demo brand; no client or business outcomes are claimed.",
+    "services": ["Product storytelling", "E-commerce concept interface"]
+  },
+  "results": [],
+  "status": "published"
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "sample-project",
+  "title": "SAMPLE — Portfolio project",
+  "shortDescription": "Copy this draft structure and replace every sample field.",
+  "client": "Confidential",
+  "categories": ["Web apps"],
+  "date": "2025-01",
+  "featured": false,
+  "featuredHome": false,
+  "cover": {
+    "path": "/projects/sample-project/cover.svg",
+    "alt": "SAMPLE image: replace with a real project cover and descriptive alt text.",
+    "width": 1600,
+    "height": 1000
+  },
+  "gallery": [
+    {
+      "path": "/projects/sample-project/gallery-1.svg",
+      "alt": "SAMPLE image: replace with a real project gallery image.",
+      "width": 1600,
+      "height": 1000
+    }
+  ],
+  "stack": ["React", "Node.js"],
+  "caseStudy": {
+    "problem": "SAMPLE — Replace this with the approved client problem.",
+    "solution": "SAMPLE — Replace this with the work actually delivered.",
+    "result": "SAMPLE — Describe the outcome without making up numbers.",
+    "services": ["UI/UX", "Web development"],
+    "duration": "SAMPLE — Replace with the real duration."
+  },
+  "results": [],
+  "status": "draft",
+  "sample": true
+}

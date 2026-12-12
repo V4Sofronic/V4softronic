@@ -1,0 +1,32 @@
+{
+  "slug": "allure-beauty-studio",
+  "title": "Concept: Allure Beauty & Studio",
+  "shortDescription": "A service-led beauty studio concept with an appointment and portfolio experience.",
+  "client": "Confidential",
+  "categories": ["Local business", "UI/UX", "Brand"],
+  "featured": true,
+  "featuredHome": true,
+  "cover": {
+    "path": "/projects/allure-beauty-studio/cover.webp",
+    "alt": "Homepage screenshot of the Allure Beauty & Studio concept.",
+    "width": 1679,
+    "height": 768
+  },
+  "gallery": [],
+  "previewImage": {
+    "path": "/projects/allure-beauty-studio/cover.webp",
+    "alt": "Preview screenshot of the Allure Beauty & Studio concept.",
+    "width": 1679,
+    "height": 768
+  },
+  "stack": [],
+  "liveUrl": "https://allure-beauty-studio.netlify.app/",
+  "caseStudy": {
+    "problem": "Concept brief: bring salon services, examples of beauty work and appointment enquiries together in one clear experience.",
+    "solution": "The concept groups service information, a filterable beauty portfolio and an appointment enquiry flow with a WhatsApp handoff.",
+    "result": "No verified business outcomes were provided for this concept.",
+    "services": ["Service-led information architecture", "Interactive portfolio and appointment flow"]
+  },
+  "results": [],
+  "status": "published"
+}

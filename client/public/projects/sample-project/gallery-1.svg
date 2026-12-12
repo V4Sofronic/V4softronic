@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="#fbf9f5"/>
+  <rect x="95" y="95" width="1410" height="810" rx="34" fill="#fffefd" stroke="#e7e2d9" stroke-width="8"/>
+  <rect x="155" y="155" width="1290" height="560" rx="22" fill="#dff1ed"/>
+  <circle cx="1110" cy="395" r="210" fill="#15857f" opacity=".75"/>
+  <rect x="225" y="770" width="560" height="42" rx="21" fill="#c8924f"/>
+  <text x="225" y="665" fill="#191d28" font-family="Arial, sans-serif" font-size="52" font-weight="700">SAMPLE GALLERY IMAGE</text>
+</svg>

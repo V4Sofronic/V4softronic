@@ -1,0 +1,32 @@
+{
+  "slug": "velara-estates",
+  "title": "Concept: VELARA Private Estates",
+  "shortDescription": "A fictional property-search concept with cinematic storytelling and residence discovery.",
+  "client": "Confidential",
+  "categories": ["Web apps", "Brand", "UI/UX"],
+  "featured": false,
+  "featuredHome": false,
+  "cover": {
+    "path": "/projects/velara-estates/cover.webp",
+    "alt": "Homepage screenshot of the fictional VELARA private-estates concept.",
+    "width": 1723,
+    "height": 768
+  },
+  "gallery": [],
+  "previewImage": {
+    "path": "/projects/velara-estates/cover.webp",
+    "alt": "Preview screenshot of the fictional VELARA private-estates concept.",
+    "width": 1723,
+    "height": 768
+  },
+  "stack": [],
+  "liveUrl": "https://velara-real-estate.vercel.app/",
+  "caseStudy": {
+    "problem": "Concept brief: make a private-estate collection feel discoverable while giving visitors a direct way to narrow property options.",
+    "solution": "The concept combines an immersive property introduction, search controls, residence cards and editorial property photography.",
+    "result": "VELARA identifies itself as a demo and not a real brokerage; no client or business outcomes are claimed.",
+    "services": ["Property-search UX concept", "Editorial listing experience"]
+  },
+  "results": [],
+  "status": "published"
+}

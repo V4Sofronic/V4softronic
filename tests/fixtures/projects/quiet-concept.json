@@ -1,0 +1,25 @@
+{
+  "slug": "quiet-concept",
+  "title": "Test Quiet Concept",
+  "shortDescription": "Fixture project with no verified result or approved quote.",
+  "client": "Confidential",
+  "categories": ["Brand"],
+  "featured": false,
+  "featuredHome": false,
+  "cover": {
+    "path": "/projects/allure-beauty-studio/cover.webp",
+    "alt": "Test concept project cover image.",
+    "width": 1679,
+    "height": 768
+  },
+  "gallery": [],
+  "stack": [],
+  "caseStudy": {
+    "problem": "Test-only project problem.",
+    "solution": "Test-only project solution.",
+    "result": "No verified result was supplied.",
+    "services": ["Test service"]
+  },
+  "results": [],
+  "status": "published"
+}

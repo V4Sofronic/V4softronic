@@ -1,0 +1,32 @@
+{
+  "slug": "aurelia-fine-dining",
+  "title": "Concept: AURELIA Fine Dining",
+  "shortDescription": "A cinematic restaurant concept centered on atmosphere, menu discovery and reservations.",
+  "client": "Confidential",
+  "categories": ["Local business", "Brand", "UI/UX"],
+  "featured": false,
+  "featuredHome": true,
+  "cover": {
+    "path": "/projects/aurelia-fine-dining/cover.webp",
+    "alt": "Homepage screenshot of the AURELIA Fine Dining concept.",
+    "width": 1713,
+    "height": 768
+  },
+  "gallery": [],
+  "previewImage": {
+    "path": "/projects/aurelia-fine-dining/cover.webp",
+    "alt": "Preview screenshot of the AURELIA Fine Dining concept.",
+    "width": 1713,
+    "height": 768
+  },
+  "stack": [],
+  "liveUrl": "https://aurelia-fine-dining-six.vercel.app/",
+  "caseStudy": {
+    "problem": "Concept brief: introduce a fine-dining experience through a distinctive visual story and make the next step easy to find.",
+    "solution": "The landing page pairs an atmospheric hero with a concise restaurant introduction and a prominent menu discovery action.",
+    "result": "No verified business outcomes were provided for this concept.",
+    "services": ["Editorial visual direction", "Restaurant discovery experience"]
+  },
+  "results": [],
+  "status": "published"
+}

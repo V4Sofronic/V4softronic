@@ -1,0 +1,34 @@
+{
+  "slug": "your-project-slug",
+  "title": "Project title",
+  "shortDescription": "One-line description of the work.",
+  "client": "Client name or Confidential",
+  "categories": ["Web apps"],
+  "date": "2025-01",
+  "featured": false,
+  "featuredHome": false,
+  "cover": {
+    "path": "/projects/your-project-slug/cover.jpg",
+    "alt": "Describe what is visible in the project cover.",
+    "width": 1600,
+    "height": 1000
+  },
+  "gallery": [
+    {
+      "path": "/projects/your-project-slug/gallery-1.jpg",
+      "alt": "Describe this project gallery image.",
+      "width": 1600,
+      "height": 1000
+    }
+  ],
+  "stack": ["React"],
+  "caseStudy": {
+    "problem": "Explain the verified client problem. Markdown is supported.",
+    "solution": "Describe what the team delivered.",
+    "result": "Summarize the outcome without adding unverified numbers.",
+    "services": ["UI/UX", "Web development"],
+    "duration": "Add the real project duration."
+  },
+  "results": [],
+  "status": "draft"
+}

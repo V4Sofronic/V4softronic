@@ -63,6 +63,7 @@ export async function startLocal() {
   if (config.nodeEnv !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
+      configFile: path.join(rootDir, 'client/vite.config.js'),
       root: path.join(rootDir, 'client'),
       server: { middlewareMode: true, hmr: false },
       appType: 'spa'
