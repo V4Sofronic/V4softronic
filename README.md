@@ -23,7 +23,7 @@ npm test
 npm run build
 ```
 
-The build creates prerendered pages, assets, `sitemap.xml`, `robots.txt` and the route manifest under `dist/client`.
+The build creates prerendered pages, assets, `sitemap.xml` and `robots.txt`; Vite copies the static route manifest from `client/public/` into `dist/client`.
 
 ## Deploy to Vercel
 

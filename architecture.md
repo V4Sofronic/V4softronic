@@ -4,7 +4,7 @@
 
 This is a JavaScript full-stack website: React 19 + Vite in `client/`, Express in `server/`, and Mongoose models for MongoDB Atlas. Public projects and articles are file-backed in `client/src/data/`. Express owns API routes, applies Helmet, CORS, rate limiting and validation, reuses MongoDB connections, and exposes a health endpoint.
 
-Build-time route prerendering is handled by `scripts/prerender.mjs`. It injects meaningful route headings, descriptions, canonical/Open Graph metadata and a `manus-routes.json` manifest into static HTML files under `dist/client`. The browser app adds client-side navigation and interactive state on top.
+Build-time route prerendering is handled by `scripts/prerender.mjs`. It writes route HTML with meaningful headings, descriptions and canonical/Open Graph metadata, along with `sitemap.xml` and `robots.txt`, under `dist/client`. Vite copies the static `client/public/manus-routes.json` manifest into the build output. The browser app adds client-side navigation and interactive state on top.
 
 On Vercel, `dist/client` is deployed as static output and `api/[...path].js` exports the Express app as a Node.js Function for `/api/*`. The function import does not start a listener. Locally, `server/src/index.js` starts Express and attaches Vite middleware in development or serves the build in production. Mongoose connection attempts are shared while pending and the connected client is reused across warm function invocations.
 

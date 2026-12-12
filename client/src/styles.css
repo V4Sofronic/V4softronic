@@ -105,9 +105,6 @@ strong { font-weight: 700; }
 .mini-logo small { align-self: end; margin: 0 0 19px 6px; font-size: .6rem; font-style: italic; letter-spacing: -.08em; }
 .mini-lines { display: flex; gap: 7px; }
 .mini-lines i { height: 18px; flex: 1; border-radius: 6px; background: #ece6da; }
-.scene-shape { position: absolute; z-index: 1; display: block; width: 53px; height: 53px; background: var(--teal); transform: rotate(45deg); }
-.shape-one { top: 3%; right: 4%; }
-.shape-two { bottom: 7%; left: 0; background: var(--bronze); }
 .floating-tag { position: absolute; z-index: 3; padding: 11px 16px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.9); box-shadow: var(--shadow); color: var(--slate); font-size: .72rem; }
 .floating-tag strong { color: var(--teal); }
 .tag-performance { top: 15%; left: -2%; }

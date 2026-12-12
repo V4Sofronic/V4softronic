@@ -75,10 +75,6 @@ export function BrowserMockup({ label = 'A clear digital experience', accent = '
   return <div className={`browser-mockup accent-${accent} ${className}`} aria-hidden="true"><div className="browser-bar"><i></i><i></i><i></i><span>{label}</span></div><div className="browser-screen"><div className="screen-hero"></div><div className="screen-copy"><span></span><span></span><span></span></div><div className="screen-footer"><b></b><b></b><b></b></div></div></div>;
 }
 
-export function LogoPlate() {
-  return <div className="logo-scene" aria-label="Abstract V4 Softronic logo placeholder visual"><div className="logo-plate"><span className="plate-v">V4</span><span className="plate-word">Softronic</span></div><span className="scene-shape shape-one"></span><span className="scene-shape shape-two"></span><span className="scene-badge">CSS 3D scene</span></div>;
-}
-
 export function SoundSettings() {
   const { enabled, setEnabled, volume, setVolume, pack, setPack, reduceMotion, setReduceMotion, playSound } = useSound();
   const cards = [['click', 'Click a button', 'Soft wooden tap'], ['menu', 'Open or close the menu', 'Light airy swish'], ['filter', 'Turn a filter on', 'Smooth pebble click'], ['success', 'Send the form successfully', 'Gentle two-note chime'], ['error', 'Form error', 'Low, muted tone'], ['hover', 'Hover on cards', 'Silent (sound only on click)']];

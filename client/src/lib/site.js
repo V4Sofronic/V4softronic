@@ -8,7 +8,6 @@ export const siteConfig = {
       ? [entry.trim(), '']
       : [entry.trim().slice(0, separator), entry.trim().slice(separator + 1).trim()];
   }).filter(([day, hours]) => day && hours),
-  publicOrigin: import.meta.env.VITE_PUBLIC_ORIGIN || ''
 };
 
 export function whatsappUrl(message = 'Hello V4 Softronic, I would like to discuss a project.') {
