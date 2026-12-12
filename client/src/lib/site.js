@@ -1,13 +1,13 @@
 export const siteConfig = {
   name: 'V4 Softronic',
   tagline: 'Websites that earn trust before the first call.',
-  phone: '923294574521',
-  openingHours: [
-    ['Mon – Thu', '10:00 – 19:00'],
-    ['Friday', '10:00 – 13:00 · 15:00 – 19:00'],
-    ['Saturday', '11:00 – 17:00'],
-    ['Sunday', 'Closed']
-  ],
+  phone: __V4_WHATSAPP_NUMBER__,
+  openingHours: __V4_OPENING_HOURS__.split(';').map((entry) => {
+    const separator = entry.trim().search(/\s/);
+    return separator === -1
+      ? [entry.trim(), '']
+      : [entry.trim().slice(0, separator), entry.trim().slice(separator + 1).trim()];
+  }).filter(([day, hours]) => day && hours),
   publicOrigin: import.meta.env.VITE_PUBLIC_ORIGIN || ''
 };
 

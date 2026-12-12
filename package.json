@@ -7,9 +7,9 @@
   "scripts": {
     "dev": "node server/src/index.js",
     "build": "vite build --config client/vite.config.js && node scripts/prerender.mjs",
-    "start": "NODE_ENV=production node server/src/index.js",
+    "start": "node server/src/start.js",
     "test": "node --test",
-    "check": "node --check server/src/index.js && node --check scripts/prerender.mjs"
+    "check": "node --check server/src/index.js && node --check server/src/database.js && node --check server/src/start.js && node --check \"api/[...path].js\" && node --check scripts/prerender.mjs"
   },
   "dependencies": {
     "cors": "^2.8.5",

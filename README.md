@@ -1,27 +1,55 @@
 # V4 Softronic
 
-A bright, responsive agency website for V4 Softronic, built from the supplied PRD and master prompt. The project uses React/Vite in `client/` and Express/Mongoose-ready APIs in `server/`. Public projects and blog articles are file-backed so the site still has useful content if the API is asleep.
+A responsive agency website built with React 19, Vite 6, Express 4 and Mongoose. Project and blog content is file-backed; inquiries, bookings and subscriptions use MongoDB when configured.
 
 ## Run locally
 
 ```bash
 npm install
-cp .env.example .env
+Copy-Item .env.example .env
 npm run dev
 ```
 
-Open `http://localhost:3000`. The server starts without MongoDB or Cloudflare credentials; write actions show a waking/configuration state instead of pretending they succeeded.
+Open `http://localhost:3000`. MongoDB and third-party integrations are configured through environment variables. Without MongoDB, data-writing endpoints return a configuration/waking response rather than reporting a false success.
+
+To run the local production server after building, use `npm run build` followed by `npm start`.
 
 ## Build and checks
 
 ```bash
-npm run build
+npm install
 npm run check
 npm test
+npm run build
 ```
 
-The build creates route HTML, `sitemap.xml`, `robots.txt` and `manus-routes.json` under `dist/client`. Configure `PUBLIC_ORIGIN` before a production build if canonical sitemap URLs are required. Deployment instructions were intentionally left out of this README because the supplied deployment guide was explicitly ignored for this task.
+The build creates prerendered pages, assets, `sitemap.xml`, `robots.txt` and the route manifest under `dist/client`.
 
-## Environment
+## Deploy to Vercel
 
-Secrets belong in `server/.env` or the runtime secret store. Use `.env.example` as the shape. The Cloudflare Registrar token is server-only; `.pk` and unsupported extensions remain “Ask us”. PKR conversion requires `FX_USD_PKR` and `FX_UPDATED_AT`. A real transparent logo can be added as `client/public/assets/logo.png` when the team supplies it.
+The root `vercel.json` builds `dist/client` as static output. Vercel serves the prerendered route pages and assets from its CDN; `api/[...path].js` exposes the existing Express application as a Node.js Function for `/api/*`. The Express app only listens on a port when launched locally.
+
+Use the repository root as the Vercel Root Directory. The build command is `npm run build`, and the output directory is `dist/client` (both are also declared in `vercel.json`). Do not add a catch-all rewrite: the build prerenders every current React Router path, and the catch-all API function owns `/api/*`.
+
+Configure these production Environment Variables in Vercel:
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `MONGODB_URI` | Yes for stored inquiries, bookings and subscriptions | MongoDB Atlas connection string; server-side only |
+| `CLIENT_ORIGIN` | Recommended | Allowed browser origin, e.g. `https://v4softronic.vercel.app` |
+| `PUBLIC_ORIGIN` | Recommended | Canonical URL and sitemap origin, e.g. `https://v4softronic.vercel.app` |
+| `NODE_ENV` | Vercel-managed | Vercel sets `production` for production deployments |
+| `WHATSAPP_NUMBER` | Optional | Public contact number embedded in the frontend build |
+| `OPENING_HOURS` | Optional | Public studio hours embedded in the frontend build |
+
+Optional integrations:
+
+- `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` together enable live registrar checks. Without them, unsupported or unavailable checks remain “Ask us”.
+- `FX_USD_PKR` and `FX_UPDATED_AT` provide a real, timestamped PKR conversion. Without a configured rate, the page does not show a guessed conversion.
+- `EMAIL_API_URL` and `EMAIL_API_KEY` together enable inquiry confirmation emails. Without them, inquiries are still stored and the API does not claim an email was sent.
+
+Do not set `PORT` on Vercel. Never add `.env` to Git or put database/provider credentials in `VITE_*` variables. Add `MONGODB_URI` in Vercel's server-side Environment Variables and ensure Atlas network access allows the Vercel Function's egress; prefer a static-egress option when available instead of opening the database broadly.
+
+## Environment and integrations
+
+Use `.env.example` as the local variable-name reference. The Cloudflare token and MongoDB URI are server-only. `.pk` and unsupported extensions remain “Ask us”. A transparent logo can be added as `client/public/assets/logo.png` when the team supplies one.

@@ -2,9 +2,11 @@
 
 ## Stack and structure
 
-This is a JavaScript MERN-style website: React 19 + Vite in `client/`, Express in `server/`, and Mongoose-ready models for MongoDB Atlas. Public projects and articles are file-backed in `client/src/data/` so the main pages remain useful when the API is asleep. The Express process serves the Vite production bundle, owns API routes, applies Helmet, CORS, rate limiting, validation and optional MongoDB connection, and exposes a health endpoint.
+This is a JavaScript full-stack website: React 19 + Vite in `client/`, Express in `server/`, and Mongoose models for MongoDB Atlas. Public projects and articles are file-backed in `client/src/data/`. Express owns API routes, applies Helmet, CORS, rate limiting and validation, reuses MongoDB connections, and exposes a health endpoint.
 
 Build-time route prerendering is handled by `scripts/prerender.mjs`. It injects meaningful route headings, descriptions, canonical/Open Graph metadata and a `manus-routes.json` manifest into static HTML files under `dist/client`. The browser app adds client-side navigation and interactive state on top.
+
+On Vercel, `dist/client` is deployed as static output and `api/[...path].js` exports the Express app as a Node.js Function for `/api/*`. The function import does not start a listener. Locally, `server/src/index.js` starts Express and attaches Vite middleware in development or serves the build in production. Mongoose connection attempts are shared while pending and the connected client is reused across warm function invocations.
 
 ## Design direction
 
@@ -23,4 +25,4 @@ Build-time route prerendering is handled by `scripts/prerender.mjs`. It injects 
 
 ## Delivery notes
 
-The requested deployment guide is intentionally not used. Real team values (logo, hours, WhatsApp, verified results, Cloudflare credentials and FX rate) remain environment/config concerns. Sample numbers and sample client/project content are labelled in UI and captured in `TODO.md`.
+Real team values (logo, hours, WhatsApp, verified results, Cloudflare credentials and FX rate) remain environment/config concerns. Sample numbers and sample client/project content are labelled in UI and captured in `TODO.md`.
