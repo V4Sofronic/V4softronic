@@ -5,8 +5,8 @@ import { safeSlug, validDomain } from '../validation.js';
 
 export const domainRouter = Router();
 
-function askRows(name, extensions) {
-  return extensions.map((extension) => ({ name: `${name}${extension}`, status: 'ask', registrationCost: null, renewalCost: null, reason: 'provider_unavailable' }));
+function askRows(name, extensions, reason) {
+  return extensions.map((extension) => ({ name: `${name}${extension}`, status: 'ask', registrationCost: null, renewalCost: null, currency: null, pkrRegistration: null, reason }));
 }
 
 domainRouter.post('/check', async (req, res, next) => {
@@ -16,13 +16,29 @@ domainRouter.post('/check', async (req, res, next) => {
   const unsupported = extensions.filter((extension) => !isSupportedExtension(extension) || extension === '.pk');
   const supported = extensions.filter((extension) => !unsupported.includes(extension));
   let liveRows = [];
+  let liveChecked = false;
   let providerMessage = '';
   if (supported.length) {
-    try { liveRows = await checkCloudflare(supported.map((extension) => `${name}${extension}`)); } catch (error) { if (!(error instanceof ProviderUnavailableError)) providerMessage = 'Live provider unavailable'; else providerMessage = 'Live registrar is not configured'; }
+    try {
+      liveRows = await checkCloudflare(supported.map((extension) => `${name}${extension}`));
+      liveChecked = true;
+    } catch (error) {
+      if (!(error instanceof ProviderUnavailableError)) providerMessage = 'Live provider unavailable';
+      else providerMessage = 'Live registrar is not configured';
+    }
   }
-  const rows = [...liveRows, ...askRows(name, unsupported)];
-  if (!liveRows.length && supported.length) rows.push(...askRows(name, supported));
-  return res.json({ ok: true, domains: rows, checkedAt: new Date().toISOString(), message: providerMessage || 'Registry response received.' });
+  const rows = extensions.map((extension) => {
+    const domain = `${name}${extension}`;
+    const liveResult = liveRows.find((row) => row.name?.toLowerCase() === domain);
+    if (liveResult) return liveResult;
+    return askRows(name, [extension], unsupported.includes(extension) ? 'unsupported_extension' : 'provider_unavailable')[0];
+  });
+  const message = providerMessage || (liveChecked
+    ? 'Registry response received.'
+    : supported.length
+      ? 'Live registrar is not configured'
+      : 'No selected extension supports live checks.');
+  return res.json({ ok: true, domains: rows, liveChecked, checkedAt: liveChecked ? new Date().toISOString() : null, message });
 });
 
 domainRouter.get('/lookup/:domain', async (req, res, next) => {

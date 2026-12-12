@@ -14,18 +14,25 @@ export function isSupportedExtension(extension) {
 export function mapCloudflareResult(item) {
   const reason = item.reason || '';
   const status = item.registrable === true ? 'available' : reason === 'domain_unavailable' ? 'taken' : 'ask';
-  const registrationCost = item.pricing?.registration_cost || null;
-  const renewalCost = item.pricing?.renewal_cost || null;
+  const amount = (value) => {
+    if (value === null || value === undefined || value === '') return null;
+    const parsed = Number(value);
+    return Number.isFinite(parsed) && parsed >= 0 ? parsed : null;
+  };
+  const registrationCost = amount(item.pricing?.registration_cost);
+  const renewalCost = amount(item.pricing?.renewal_cost);
+  const fxRate = Number.isFinite(config.fxUsdPkr) && config.fxUsdPkr > 0 ? config.fxUsdPkr : null;
+  const currency = typeof item.pricing?.currency === 'string' ? item.pricing.currency.toUpperCase() : null;
   return {
     name: item.name,
     status,
     registrationCost,
     renewalCost,
-    currency: item.pricing?.currency || null,
+    currency,
     reason: reason || null,
-    pkrRegistration: registrationCost && config.fxUsdPkr ? Number(registrationCost) * config.fxUsdPkr : null,
-    pkrRenewal: renewalCost && config.fxUsdPkr ? Number(renewalCost) * config.fxUsdPkr : null,
-    fxRate: config.fxUsdPkr,
+    pkrRegistration: registrationCost !== null && fxRate !== null ? registrationCost * fxRate : null,
+    pkrRenewal: renewalCost !== null && fxRate !== null ? renewalCost * fxRate : null,
+    fxRate,
     fxUpdatedAt: config.fxUpdatedAt
   };
 }

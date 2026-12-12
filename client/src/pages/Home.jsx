@@ -6,12 +6,10 @@ import { projects } from '../data/projects';
 import { getStudioStatus } from '../lib/site';
 
 const services = [
-  ['UI/UX design', 'Research-led interfaces that turn visitors into customers.', '01', 'teal'],
-  ['Custom web development', 'Fast, accessible builds with clean, maintainable code.', '02', 'bronze'],
-  ['E-commerce', 'Storefronts tuned for speed, trust and checkout conversion.', '03', 'teal'],
-  ['Brand systems', 'Logos, type and design tokens that stay consistent everywhere.', '04', 'bronze'],
-  ['Conversion strategy', 'Funnels, copy and testing plans tied to business goals.', '05', 'teal'],
-  ['Launch & support', 'QA, monitoring, updates and a team on call after go-live.', '06', 'bronze']
+  ['UI/UX design', 'Research-led interfaces.'],
+  ['E-commerce', 'Speed and checkout trust.'],
+  ['Brand systems', 'Logos, type, tokens.'],
+  ['Launch and support', 'QA, monitoring, retainers.']
 ];
 
 const steps = [
@@ -31,7 +29,7 @@ export default function Home() {
       <div className="hero-visual"><div className="hero-note note-top">Selected for local growth <span>◆</span></div><div className="hero-plate"><div className="plate-glow"></div><div className="hero-browser"><div className="mini-bar"><i></i><i></i><i></i></div><div className="mini-logo"><img src="/assets/logo.webp" alt="V4 Softronic logo" /></div><div className="mini-lines"><i></i><i></i><i></i></div></div><span className="floating-tag tag-performance">LCP <strong>Sample</strong></span><span className="floating-tag tag-status"><StatusChip open={status.open} detail="PKT studio status" /></span></div><div className="hero-note note-bottom"><span>◷</span><strong>{status.label}</strong><small>{status.detail}</small></div></div>
     </section>
     <div className="trust-strip"><div className="shell trust-items"><span>Selected for local growth</span><i></i><span>Built for conversion</span><i></i><span>Designed for trust</span><i></i><span>Launched with QA</span></div></div>
-    <section className="shell section-pad"><SectionHeading eyebrow="What we build" title="Six disciplines, one accountable team." copy="Handover should feel like a beginning, not a disappearance." /><div className="services-bento"><article className="service-feature tilt-card"><div><p className="eyebrow">02 · Featured discipline</p><h3>Custom web development</h3><p>Accessible, fast builds with clean code, documented decisions and a calm path to launch.</p></div><BrowserMockup label="A faster path to yes" accent="bronze" /></article><div className="service-grid">{services.map(([title, copy, number, accent]) => <Link to="/services" className={`service-card tilt-card accent-border-${accent}`} key={title}><span className="card-index">{number}</span><h3>{title}</h3><p>{copy}</p><span className="card-arrow">↗</span></Link>)}</div></div></section>
+    <section className="shell section-pad home-services-section"><div className="home-services-heading"><h2>What we build</h2><p>Six disciplines. Hover a card to hear a soft tap and see an example.</p></div><div className="services-bento"><article className="service-feature tilt-card"><div><h3>Custom web development</h3><p>Accessible Next.js builds with clean, documented code you own.</p></div><BrowserMockup label="" accent="bronze" /></article><div className="service-grid">{services.map(([title, copy]) => <Link to="/services" className="service-card tilt-card" key={title}><h3>{title}</h3><p>{copy}</p></Link>)}</div></div></section>
     {featuredProjects.length > 0 && <section className="shell section-pad">
       <SectionHeading eyebrow="Selected work" title="Proof should feel as good as the pitch." copy="Explore published projects, the decisions behind them and the outcomes clients have approved." />
       <div className="featured-grid">{featuredProjects.map((project) => <Link className="project-card tilt-card" to={`/work/${project.slug}`} key={project.slug}>

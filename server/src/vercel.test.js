@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
 import app from '../../api/[...path].js';
-import { config } from './config.js';
+import { config, serverStatus } from './config.js';
 
 test('Vercel function entry routes health and API requests through Express', async (t) => {
   const originalMongoUri = config.mongoUri;
@@ -23,13 +23,12 @@ test('Vercel function entry routes health and API requests through Express', asy
   const origin = `http://127.0.0.1:${address.port}`;
   const healthResponse = await fetch(`${origin}/api/health`);
   assert.equal(healthResponse.status, 200);
+  const serviceStatus = serverStatus();
   assert.deepEqual(await healthResponse.json(), {
     ok: true,
     service: 'v4-softronic',
     database: 'not-configured-or-waking',
-    providerConfigured: false,
-    fxConfigured: false,
-    emailConfigured: false
+    ...serviceStatus
   });
 
   const domainResponse = await fetch(`${origin}/api/domains/check`, {
