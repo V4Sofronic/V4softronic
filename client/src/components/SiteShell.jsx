@@ -8,7 +8,7 @@ const navItems = [
 ];
 
 export function LogoMark() {
-  return <Link className="logo-mark" to="/" aria-label="V4 Softronic home"><span className="logo-placeholder">V4</span><span>Softronic</span></Link>;
+  return <Link className="logo-mark" to="/" aria-label="V4 Softronic home"><img src="/assets/logo.webp" alt="" /></Link>;
 }
 
 export function SiteShell({ children }) {

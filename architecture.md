@@ -20,7 +20,7 @@ On Vercel, `dist/client` is deployed as static output and `api/[...path].js` exp
 - **Typography system:** Poppins for compact, confident headings; Inter for readable body copy and utility labels. Headlines use tight tracking and `clamp()` sizing; body copy stays at 16px minimum.
 - **Brand essence:** a design and engineering partner for growing brands that need trust before the first call. Personality: thoughtful, capable, grounded.
 - **Brand voice:** direct, useful, and evidence-led. Example lines: “Websites that earn trust before the first call.” “Clear decisions, thoughtful craft and measurable outcomes.”
-- **Wordmark & logo:** use the provided logo asset when supplied; until then, use a text placeholder and never redraw or recolor the mark.
+- **Wordmark & logo:** use `client/public/assets/logo.webp` as supplied, without recoloring; its white background is retained. Replace it with a transparent PNG/SVG if one becomes available.
 - **Signature brand color:** teal `#15857F`, used for action states and the moment a visitor knows something worked.
 
 ## Delivery notes

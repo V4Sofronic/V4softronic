@@ -52,4 +52,4 @@ Do not set `PORT` on Vercel. Never add `.env` to Git or put database/provider cr
 
 ## Environment and integrations
 
-Use `.env.example` as the local variable-name reference. The Cloudflare token and MongoDB URI are server-only. `.pk` and unsupported extensions remain “Ask us”. A transparent logo can be added as `client/public/assets/logo.png` when the team supplies one.
+Use `.env.example` as the local variable-name reference. The Cloudflare token and MongoDB URI are server-only. `.pk` and unsupported extensions remain “Ask us”. The current logo is `client/public/assets/logo.webp`, converted from the supplied JPEG without recoloring; its white background is retained. Replace it with a transparent PNG/SVG if one becomes available.
