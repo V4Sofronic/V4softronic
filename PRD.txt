@@ -1,0 +1,157 @@
+V4 Softronic Portfolio Website: Product Requirements
+(PRD)
+Version: Draft 1
+Date: December 5, 2026
+Current site: https://portfolio.v4softronic.workers.dev/
+Status: Design review. No code yet.
+Prepared by: Department Head of QA & Deployment
+
+1. Purpose
+Upgrade our agency website into a business-ready site that builds trust, shows our work, and turns visitors into inquiries. It
+must work for clients, not only for our team.
+
+2. Goals
+     •    Look premium and match our logo.
+     •    Get more project inquiries (form, WhatsApp, booked calls).
+     •    Show real results from our projects.
+     •    Give clients useful tools: domain checker and blog.
+     •    Stay fast, accessible and easy to maintain.
+
+3. Theme (one bright theme)
+Style: warm ivory background, white cards, soft shadows. Colors are taken from the logo.
+
+Colors: Charcoal #191D28 (text) · Bronze #C8924F (main buttons) · Teal #15857F (secondary actions) · Ivory #FBF9F5
+(background) · Deep bronze #8A5E2B (gradients).
+
+Fonts: Poppins (headings), Inter (body).
+
+Logo: always on white or ivory. Never recolor it.
+
+Dark mode: not in launch. Possible phase 2, which needs a second logo version.
+
+4. Pages and features
+4.1 Home
+
+     1.   Sticky navigation: Home, Work, Services, Process, Blog, Domains, About, Contact.
+     2.   Hero with the 3D logo scene, headline, two buttons (Start a project, See our work).
+     3.   Domain quick-check box in the hero.
+     4.   Live studio status chip: Open now / Closed with a clock (PKT).
+     5.   Services grid (6 services): UI/UX, Custom Web Development, E-Commerce, Brand Systems, Conversion Strategy,
+          Launch & Support.
+     6.   Featured work (3 projects).
+     7.   Six-step process timeline: Discovery, Flows, Wireframes, Mockups, Prototyping, Launch.
+     8.   "Agency vs freelancer" comparison and FAQ (kept from the current site).
+     9.   Final call-to-action band and a floating WhatsApp button.
+
+4.2 Projects
+
+     1.   Filter chips: All, Web apps, E-commerce, Brand, UI/UX, Local business. Sort by newest or most impact.
+     2.   Bento grid: one large, featured project and smaller cards. Hover shows a live preview.
+     3.   3D showcase ring of project screens (drag, swipe or arrow keys).
+     4.    Case study page: Problem, Solution, Result, before/after slider, result numbers, stack used, client quote, next project
+           link.
+
+Rule: show only real, verified numbers.
+
+4.3 Domain checker
+
+     1.    The visitor types a business name and picks extensions.
+     2.    Shows Available / Taken / Ask us for each extension (.com, .net, .io, .dev, .app, .store and more).
+     3.    Shows price per year, renewal price and approximate PKR. The exchange rate and check time are shown.
+     4.    Name ideas when the first choice is taken. Select several domains and see a first-year total.
+     5.    Public ownership lookup for taken domains.
+     6.    Buttons to request the domain, business email or a website package on WhatsApp.
+
+How it works: the Cloudflare Registrar API (beta) checks live availability and returns real prices. Domains are registered in the
+client's own account.
+
+Limits:
+
+     •     Premium domains are not supported.
+     •     Some extensions work in the dashboard but not through the API.
+
+.pk domains: Not verified. Show "Ask us" until a local registrar is confirmed.
+
+PKR exchange rate source: Not verified.
+
+Security:
+     •     The Cloudflare API token stays on the server side only.
+     •     Never put a real token in the page code, chat or reports.
+
+Sources (checked December 5, 2026): https://developers.cloudflare.com/api/resources/registrar/methods/check/ and
+https://blog.cloudflare.com/registrar-api-beta
+
+4.4 Blog
+
+Search, categories (Pricing, SEO, Performance, E-commerce, Design, Case studies), featured article, newsletter signup.
+
+Article page: contents list, reading progress bar, quick answer box, author, updated date, sources, free quote button, related
+articles.
+
+First articles:
+     1.    How much does a business website cost in Pakistan?
+     2.    Why your website is slow and what to fix first
+     3.    Shopify or custom Next.js for a small store?
+     4.    Local SEO checklist for restaurants and clinics
+     5.    The pre-launch QA checklist we use
+     6.    How to choose and register the right domain
+
+4.5 Studio hours, booking and contact
+
+     1.    Analog clock with Open/Closed status, weekly hours, and the visitor's local time.
+     2.    Book a free 20-minute call (day and time slots in the visitor's timezone).
+     3.    Four-step project form: need, budget (PKR slider), details, contact. It saves progress.
+     4.    WhatsApp button (kept).
+     5.    Real opening hours must be set by the team.
+
+5. Sound
+     •    Very short, soft sounds. No music. Off by default; the visitor turns it on.
+     •    Controls: on/off, volume, three sound packs (Calm, Glass, Minimal).
+     •    Sound map: click = soft wooden tap · menu = light swish · filter = pebble click · form success = gentle two-note chime ·
+          error = low muted tone · hover = silent.
+
+6. 3D features
+
+     1.   3D logo plate in the hero, turning gently with the cursor.
+     2.   Tilt-and-shine cards (services, projects, blog).
+     3.   3D project showcase ring.
+     4.   Domain globe with orbiting extension tags.
+     5.   Depth shadows on buttons and cards.
+
+Rules:
+
+     •    Use 3D only where it adds meaning. Forms, booking and article text stay flat.
+     •    Load 3D scripts after the first screen appears.
+     •    Show a still image on slow devices.
+     •    Pause all 3D when the visitor chooses Reduce motion.
+
+7. Quality requirements (for QA)
+
+     1.   Lighthouse targets: Performance 90+, Accessibility 95+, Best Practices 95+, SEO 100. The current Performance score is
+          79, so the 3D work needs a speed budget.
+     2.   Test on a low-end Android phone and on Chrome, Firefox and Safari.
+     3.   Keyboard use, visible focus and good color contrast on all pages.
+     4.   Mobile first: no sideways scrolling.
+     5.   Playwright tests for: navigation, project filters, domain checker, booking, project form, sound on/off.
+     6.   Gitleaks and npm audit clean before every launch. No secrets in the repository.
+
+8. Suggested add-ons (waiting for team decision)
+
+A. Project cost calculator in PKR · B. Free website speed check · C. Packages page (3 tiers) · D. Urdu/English switch · E.
+Testimonials and trust badges · F. Team page · G. Dark mode (phase 2) · H. Client portal / project tracker (later) · I. Privacy-
+friendly analytics · J. Subtle scroll animations.
+
+9. Open items
+
+     •    Transparent PNG or SVG of the logo.
+     •    Real opening hours, real project results and client quotes (with permission).
+     •    Confirm .pk domain pricing source and the PKR exchange rate source.
+     •    Team decision on add-ons A to J.
+     •    Confirm who owns the Cloudflare account and API token.
+
+10. Attachments (UI mockups)
+
+V4-UI-01-home · V4-UI-02-projects · V4-UI-03-domains · V4-UI-04-blog · V4-UI-05-studio · V4-UI-06-theme-3d
+
+Note: prices, hours and result numbers in the mockup images are samples.
+

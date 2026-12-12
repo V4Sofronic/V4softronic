@@ -1,0 +1,14 @@
+{
+  "routes": [
+    { "path": "/", "title": "Home" },
+    { "path": "/work", "title": "Work" },
+    { "path": "/work/:slug", "title": "Case study" },
+    { "path": "/services", "title": "Services" },
+    { "path": "/process", "title": "Process" },
+    { "path": "/domains", "title": "Domains" },
+    { "path": "/blog", "title": "Blog" },
+    { "path": "/blog/:slug", "title": "Article" },
+    { "path": "/about", "title": "About" },
+    { "path": "/contact", "title": "Contact" }
+  ]
+}
